@@ -22,6 +22,7 @@ Whether you're building a RESTful API or a microservice, Structura handles:
 - **YAML Configuration:** Flexible and customizable project initialization  
 - **Cross-Platform Compatibility:** Works on Windows, Linux, and macOS  
 
+
 ---
 
 ## **Installation**  
