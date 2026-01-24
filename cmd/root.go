@@ -12,16 +12,22 @@ import (
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
 	Use:   "structura",
-	Short: "A brief description of your application",
-	Long: `A longer description that spans multiple lines and likely contains
-examples and usage of using your application. For example:
+	Short: "Automated folder structure and dependency management for Go projects",
+	Long: `Structura is a powerful CLI tool that automates the creation of
+production-ready folder structures for Golang projects.
 
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
-	// Uncomment the following line if your bare application
-	// has an action associated with it:
-	// Run: func(cmd *cobra.Command, args []string) { },
+It supports multiple architectures such as MVC, MVCS, and Hexagonal,
+and integrates seamlessly with popular Go frameworks including Gin,
+Echo, Fiber, and Chi.
+
+Structura helps you:
+- Generate consistent project folder structures
+- Install and manage dependencies automatically
+- Set up environment configuration files
+- Customize project layouts using YAML templates
+
+Whether you're building a REST API, microservice, or backend system,
+Structura accelerates your Go project setup with best practices baked in.`,
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
