@@ -5,9 +5,30 @@ package cmd
 
 import (
 	"os"
+	"runtime/debug"
 
 	"github.com/spf13/cobra"
 )
+
+var (
+	version = "dev"
+)
+
+func getVersion() string {
+	
+	if version != "dev" {
+		return version
+	}
+
+	
+	if info, ok := debug.ReadBuildInfo(); ok {
+		if info.Main.Version != "" && info.Main.Version != "(devel)" {
+			return info.Main.Version
+		}
+	}
+
+	return "dev"
+}
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
@@ -28,6 +49,7 @@ Structura helps you:
 
 Whether you're building a REST API, microservice, or backend system,
 Structura accelerates your Go project setup with best practices baked in.`,
+Version: getVersion(),
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
