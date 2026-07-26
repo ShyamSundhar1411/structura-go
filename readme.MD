@@ -1,111 +1,103 @@
+<div align="center">
 
-# **Structura**  
-**Automated Folder Structure & Dependency Management for Go Projects**  
+# Structura (Go)
 
----
+**Scaffold production-ready Go services in one command.**
 
-## **Overview**  
-Structura is a powerful **CLI tool** designed to automate the creation of consistent and production-ready folder structures for **Golang projects**. It supports multiple frameworks, including **Gin, Echo, Fiber, and Chi**, and offers flexible **YAML-based configuration** for managing dependencies and customizing project layouts.  
+[![Go Reference](https://pkg.go.dev/badge/github.com/ShyamSundhar1411/structura-go.svg)](https://pkg.go.dev/github.com/ShyamSundhar1411/structura-go)
+[![Go Report Card](https://goreportcard.com/badge/github.com/ShyamSundhar1411/structura-go)](https://goreportcard.com/report/github.com/ShyamSundhar1411/structura-go)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Whether you're building a RESTful API or a microservice, Structura handles:  
-- **Folder structuring**  
-- **Dependency installation**  
-- **Environment setup**  
-- **Custom configurations** via YAML  
+</div>
 
 ---
 
-## **Features**  
-- **Multiple Architectures:** MVC, MVCS, Hexagonal, and more  
-- **Auto-Generates Folders & Boilerplate Files:** (e.g., `env.go`, `.env`)  
-- **Dependency Management:** Installs `viper`, `logrus`, `gin`, `echo`, etc., using `go get`  
-- **YAML Configuration:** Flexible and customizable project initialization  
-- **Cross-Platform Compatibility:** Works on Windows, Linux, and macOS  
+## Why
 
----
+Every new Go service starts with the same setup: folder layout, router wiring, config loading,
+`.env` handling, the same handful of dependencies. Doing it by hand is slow and drifts between
+projects.
 
-## **Installation**  
-Install Structura using `go install`:  
+Structura generates the whole skeleton in one command, using the architecture pattern and web
+framework you pick.
+
+> Also available for Python — see [structura-py](https://github.com/ShyamSundhar1411/structura-py).
+
+## Features
+
+- **Four architecture patterns** — MVC, MVC-API, MVCS, and Hexagonal
+- **Four web frameworks** — Gin, Echo, Fiber, and Chi
+- **Dependency installation** — runs `go get` for the framework and common libraries (`viper`, `logrus`, and others)
+- **Embedded YAML templates** — shipped in the binary via `go:embed`, so there's nothing to download at runtime
+- **Boilerplate generation** — creates files like `env.go` and `.env` as part of the scaffold
+- **Cross-platform** — Windows, macOS, and Linux
+
+## Install
+
 ```bash
 go install github.com/ShyamSundhar1411/structura-go@latest
-```  
-**Compatibility:** Go `>=1.18`  
+```
 
----
+Requires Go 1.18 or newer.
 
-## **Usage**  
+## Usage
 
-### **Initialize a New Project**  
-Create a new Go project with the desired architecture:  
+**Create a new project**
+
 ```bash
 structura-go init myproject --framework gin
 ```
-For Echo:  
+
+Swap in `echo`, `fiber`, or `chi` as needed.
+
+**Pick an architecture**
+
 ```bash
-structura-go init myproject --framework echo
-```
-For Fiber:  
-```bash
-structura-go init myproject --framework fiber
-```
-For Chi:  
-```bash
-structura-go init myproject --framework chi
+structura-go init myproject --framework gin --architecture hexagonal
 ```
 
-### **Generate Project Files**  
-If you already have a project, you can simply generate the structure:  
+**Other commands**
+
 ```bash
-structura-go init
+structura-go list       # show available architectures and frameworks
+structura-go version    # print the version
+structura-go --help     # full flag reference
 ```
 
----
+## Architecture patterns
 
-## **Folder Structure Example**  
+| Pattern | Best for |
+|---|---|
+| **MVC** | Conventional web apps with a view layer |
+| **MVC-API** | REST APIs with no views |
+| **MVCS** | Services that need a distinct business-logic layer |
+| **Hexagonal** | Domain-centric designs isolating business rules from adapters |
 
-When you run `structura-go init`, it generates the following folder structure:  
+## Project layout
 
-```plaintext
-/myproject
-├── bootstrap
-│   ├── env.go
-├── config
-│   ├── config.go
-├── internal
-│   ├── handlers
-│   │   ├── user_handler.go
-│   ├── models
-│   │   ├── user.go
-│   ├── services
-│   │   ├── user_service.go
-├── .env
+```
+.
 ├── main.go
-├── go.mod
-├── go.sum
-```  
-**Architecture Variations:**  
-- `MVC`: `models`, `services`, `handlers`, `routes`  
-- `MVCS`: Adds `services` layer for business logic separation  
-- `Hexagonal`: Adds `adapters` and `ports` folders for dependency inversion  
+├── cmd/                    # Cobra commands: root, init, list, version
+└── domain/
+    ├── types.go            # Project and template types
+    ├── initUtils.go        # Scaffolding logic
+    ├── dependencyUtils.go  # go get orchestration
+    ├── fileUtils.go        # File and directory creation
+    ├── promptUtils.go      # Interactive prompts
+    ├── embed.go            # go:embed template filesystem
+    └── templates/          # YAML architecture + framework definitions
+```
 
+## Built with
 
-## **Contributing**  
-We welcome contributions!  
-To contribute:  
-1. Fork the repository  
-2. Create a new feature branch  
-3. Commit your changes  
-4. Open a Pull Request (PR)  
+Go · [Cobra](https://github.com/spf13/cobra) · `go:embed` · YAML templates
 
----
+## Contributing
 
-## **License**  
-Structura is licensed under the **MIT License**.  
-Feel free to use, modify, and distribute it.  
+Issues and pull requests welcome. New frameworks and architectures are defined as YAML templates
+in `domain/templates/`, which makes them a straightforward first contribution.
 
----
+## License
 
-## **Feedback & Issues**  
-If you encounter any issues or have suggestions, feel free to open an issue on [GitHub](https://github.com/ShyamSundhar1411/structura-go/issues).  
-
----
+MIT — see [LICENSE](LICENSE).
