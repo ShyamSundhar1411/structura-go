@@ -85,7 +85,9 @@ func InstallDependencyPackages(project *Project, generateCommands map[string]str
 			return fmt.Errorf("⚠️ Failed to install dependency %s: %v", dependency.Source, err)
 		}
 		if dependency.Content != nil {
-			createDependencyFiles(dependency, project, generateCommands)
+			if err := createDependencyFiles(dependency, project, generateCommands); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
