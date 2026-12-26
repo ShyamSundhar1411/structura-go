@@ -12,8 +12,8 @@ readme: |
   - The **utils** provide helper functions and constants.
 
 folders:
-  - controllers   
-  - models       
-  - routes        
+  - controllers
+  - models
+  - routes
   - services
-  - utils      
+  - utils

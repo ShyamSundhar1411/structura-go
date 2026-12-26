@@ -19,10 +19,10 @@ var initCmd = &cobra.Command{
 	chosen architecture.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		var project domain.Project
-		
+
 		projectPtr, generateCommands := domain.AssignProjectAttributes(&project, cmd)
 		project = *projectPtr
-		
+
 		template, err := domain.LoadTemplateFromArchitecture(domain.TemplateFS, project.Architecture)
 		if err != nil {
 			fmt.Println("Error loading template:", err)
@@ -31,7 +31,7 @@ var initCmd = &cobra.Command{
 
 		fmt.Printf("\n📂 Project Structure for '%s' (%s Architecture):\n", project.Name, project.Architecture)
 		domain.PrintFolderStructure(template.Folders, "")
-		domain.CreateArchitectureStructure(&project,generateCommands)
+		domain.CreateArchitectureStructure(&project, generateCommands)
 	},
 }
 

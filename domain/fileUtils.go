@@ -48,7 +48,7 @@ func CreateFolder(parentPath string, folders interface{}) error {
 	}
 	return nil
 }
-func CreateBoilerPlates(fs embed.FS,project *Project) error {
+func CreateBoilerPlates(fs embed.FS, project *Project) error {
 	boilerPlateFilePath := fmt.Sprintf("templates/%s.yaml", "initial_structure")
 	data, err := fs.ReadFile(boilerPlateFilePath)
 	projectRoot := filepath.Join(project.Path, project.Name)

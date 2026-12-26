@@ -29,11 +29,12 @@ func createDependencyFiles(dependency Dependency, project *Project, generateComm
 	}
 	for folder, fileContent := range dependency.Content {
 		var dirPath string
-		if folder == "root" {
+		switch folder {
+		case "root":
 			dirPath = project.Path
-		} else if folder == "app" {
+		case "app":
 			dirPath = filepath.Join(project.Path, project.Name)
-		} else {
+		default:
 			dirPath = filepath.Join(project.Path, folder)
 			if err := os.MkdirAll(dirPath, os.ModePerm); err != nil {
 				return fmt.Errorf("❌ Failed to create directory %s: %v", dirPath, err)
@@ -46,18 +47,19 @@ func createDependencyFiles(dependency Dependency, project *Project, generateComm
 			defaultBootstrapSetup := []string{}
 			if generateCommands["env"] == "y" {
 				defaultImports = append(defaultImports, fmt.Sprintf(`"%s/bootstrap"`, project.PackageName))
-				defaultBootstrapSetup = append(defaultBootstrapSetup, fmt.Sprintf(`app:=bootstrap.App()`))
-				defaultBootstrapSetup = append(defaultBootstrapSetup, fmt.Sprintf(`env:=app.Env`))
-				defaultBootstrapSetup = append(defaultBootstrapSetup, fmt.Sprintf(`fmt.Println(env.AppEnv)`))
+				defaultBootstrapSetup = append(defaultBootstrapSetup, `app:=bootstrap.App()`)
+				defaultBootstrapSetup = append(defaultBootstrapSetup, `env:=app.Env`)
+				defaultBootstrapSetup = append(defaultBootstrapSetup, `fmt.Println(env.AppEnv)`)
 			}
-			if generateCommands["serverType"] == "gin" {
+			switch generateCommands["serverType"] {
+			case "gin":
 				defaultImports = append(defaultImports, `"github.com/gin-gonic/gin"`)
-			} else if generateCommands["serverType"] == "fiber" {
+			case "fiber":
 				defaultImports = append(defaultImports, `"github.com/gofiber/fiber/v2"`)
-			} else if generateCommands["serverType"] == "echo" {
+			case "echo":
 				defaultImports = append(defaultImports, `"github.com/labstack/echo/v4"`)
 				defaultImports = append(defaultImports, `"net/http"`)
-			} else if generateCommands["serverType"] == "chi" {
+			case "chi":
 				defaultImports = append(defaultImports, `"net/http"`)
 				defaultImports = append(defaultImports, `"github.com/go-chi/chi/v5"`)
 			}
@@ -83,7 +85,9 @@ func InstallDependencyPackages(project *Project, generateCommands map[string]str
 			return fmt.Errorf("⚠️ Failed to install dependency %s: %v", dependency.Source, err)
 		}
 		if dependency.Content != nil {
-			createDependencyFiles(dependency, project, generateCommands)
+			if err := createDependencyFiles(dependency, project, generateCommands); err != nil {
+				return err
+			}
 		}
 	}
 	return nil

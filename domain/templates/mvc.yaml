@@ -12,10 +12,10 @@ readme: |
   - The **tests** contain unit and integration tests.
 
 folders:
-  - controllers   
-  - models      
-  - views        
+  - controllers
+  - models
+  - views
   - routes
   - tests
-  
+
 

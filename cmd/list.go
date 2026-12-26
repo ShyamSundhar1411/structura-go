@@ -14,8 +14,8 @@ import (
 var listCmd = &cobra.Command{
 	Use:   "list",
 	Short: "List available architectures",
-	Long: `The 'list' command displays all available backend architectures 
-	that can be used to generate project folder structures. This helps you 
+	Long: `The 'list' command displays all available backend architectures
+	that can be used to generate project folder structures. This helps you
 	select the appropriate architecture for your Go project setup.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		architectures, err := domain.LoadAllTemplates("./templates/")
