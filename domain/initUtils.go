@@ -137,9 +137,7 @@ func AssignProjectAttributes(project *Project, cmd *cobra.Command) (*Project, ma
 			if err != nil {
 				fmt.Println("⚠️ Error loading default dependencies:", err)
 			}
-			for _, dependency := range defaultDependencies {
-				dependencies = append(dependencies, dependency)
-			}
+			dependencies = append(dependencies, defaultDependencies...)
 		}
 		if flag == "server" && generateServer == "y" {
 			filePath := fmt.Sprintf("templates/%s_server.yaml", server)
