@@ -12,7 +12,6 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-
 func GetGitHubUsername() string {
 	cmd := exec.Command("git", "config", "--global", "user.name")
 	output, err := cmd.Output()
@@ -29,7 +28,7 @@ func GetDefaultPackageName() string {
 	}
 	return fmt.Sprintf("github.com/%s", username)
 }
-func LoadDependencies(fs embed.FS,filePath string) ([]Dependency, error) {
+func LoadDependencies(fs embed.FS, filePath string) ([]Dependency, error) {
 	data, err := fs.ReadFile(filePath)
 	if err != nil {
 		fmt.Println("⚠️ Error reading:", filePath)
@@ -43,7 +42,7 @@ func LoadDependencies(fs embed.FS,filePath string) ([]Dependency, error) {
 	}
 	return dependencies, nil
 }
-func LoadDependency(fs embed.FS,filePath string) (Dependency, error) {
+func LoadDependency(fs embed.FS, filePath string) (Dependency, error) {
 	data, err := fs.ReadFile(filePath)
 	if err != nil {
 		fmt.Println("⚠️ Error reading:", filePath)
@@ -133,8 +132,8 @@ func AssignProjectAttributes(project *Project, cmd *cobra.Command) (*Project, ma
 		}
 
 		if flag == "env" && generateEnv == "y" {
-			filePath := fmt.Sprintf("templates/%s.yaml","default_dependencies")
-			defaultDependencies, err := LoadDependencies(TemplateFS,filePath)
+			filePath := fmt.Sprintf("templates/%s.yaml", "default_dependencies")
+			defaultDependencies, err := LoadDependencies(TemplateFS, filePath)
 			if err != nil {
 				fmt.Println("⚠️ Error loading default dependencies:", err)
 			}
@@ -144,7 +143,7 @@ func AssignProjectAttributes(project *Project, cmd *cobra.Command) (*Project, ma
 		}
 		if flag == "server" && generateServer == "y" {
 			filePath := fmt.Sprintf("templates/%s_server.yaml", server)
-			serverDependency, err := LoadDependency(TemplateFS,filePath)
+			serverDependency, err := LoadDependency(TemplateFS, filePath)
 			if err != nil {
 				fmt.Println("⚠️ Error loading server dependencies:", err)
 			}
@@ -163,7 +162,7 @@ func AssignProjectAttributes(project *Project, cmd *cobra.Command) (*Project, ma
 
 func CreateArchitectureStructure(project *Project, generateComands map[string]string) {
 	architecture := strings.ToLower(project.Architecture)
-	
+
 	template, err := LoadTemplateFromArchitecture(TemplateFS, architecture)
 	if err != nil {
 		fmt.Println("⚠️ Error loading template:", err)
@@ -175,7 +174,7 @@ func CreateArchitectureStructure(project *Project, generateComands map[string]st
 		return
 	}
 
-	if err := CreateBoilerPlates(TemplateFS,project); err != nil {
+	if err := CreateBoilerPlates(TemplateFS, project); err != nil {
 		fmt.Println(err)
 		return
 	}
@@ -191,11 +190,11 @@ func CreateArchitectureStructure(project *Project, generateComands map[string]st
 		fmt.Println(err)
 		return
 	}
-	if err := CreateFile("readme.MD",template.Readme,project.Path); err != nil{
+	if err := CreateFile("readme.MD", template.Readme, project.Path); err != nil {
 		fmt.Println(err)
 		return
 	}
-	if err := formatCommand(project.Path);err != nil{
+	if err := formatCommand(project.Path); err != nil {
 		fmt.Println("⚠️ Error formatting code:", err)
 		return
 	}
@@ -242,8 +241,8 @@ func runInitCommands(projectPath, moduleName string) error {
 	return nil
 }
 
-func formatCommand(projectPath string) error{
-	goFmtCmd := exec.Command("gofmt","-w","-s",".")
+func formatCommand(projectPath string) error {
+	goFmtCmd := exec.Command("gofmt", "-w", "-s", ".")
 	goFmtCmd.Dir = projectPath
 	goFmtCmd.Stdout = os.Stdout
 	goFmtCmd.Stderr = os.Stderr

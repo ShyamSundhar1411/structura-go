@@ -5,10 +5,6 @@ import (
 	"github.com/spf13/cobra"
 )
 
-
-
-
-
 var versionCmd = &cobra.Command{
 	Use:   "version",
 	Short: "Print Structura version",
@@ -17,6 +13,6 @@ var versionCmd = &cobra.Command{
 	},
 }
 
-func init(){
+func init() {
 	rootCmd.AddCommand(versionCmd)
 }
