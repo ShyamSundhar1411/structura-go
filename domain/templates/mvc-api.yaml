@@ -12,8 +12,8 @@ readme: |
   - The **utils** provide helper functions and utility classes for reusable logic.
 
 folders:
-  - controllers   
-  - models        
+  - controllers
+  - models
   - routes
   - tests
-  - utils        
+  - utils

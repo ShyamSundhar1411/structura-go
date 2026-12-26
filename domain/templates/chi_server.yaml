@@ -11,7 +11,7 @@ content:
 
       func main() {
         {{CUSTOM_BOOTSTRAP_SETUP}}
-        
+
         r := chi.NewRouter()
 
         r.Get("/", func(w http.ResponseWriter, r *http.Request) {
